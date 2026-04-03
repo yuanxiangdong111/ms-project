@@ -1,7 +1,9 @@
 package model
 
-import common "test.com/project-user/project-common"
+import (
+	"test.com/project-user/project-common/errs"
+)
 
-const (
-	IllegalMobile common.BusinessCode = 2001 //不合法的手机号
+var (
+	IllegalMobile = errs.NewBError(2001, "illegal mobile")
 )

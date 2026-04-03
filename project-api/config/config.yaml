@@ -1,0 +1,10 @@
+server:
+  name: "project-api"
+  addr: "127.0.0.1:8081"
+zap:
+  debugFileName: "/Users/hutoushayu/github_code/ms_project/project-common/logs/debug/debug.log"
+  infoFileName: "/Users/hutoushayu/github_code/ms_project/project-common/logs/info/info.log"
+  errorFileName: "/Users/hutoushayu/github_code/ms_project/project-common/logs/error/error.log"
+  maxSize: 500,
+  maxBackups: 3,
+  maxAge: 28

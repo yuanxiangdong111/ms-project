@@ -1,42 +1,40 @@
-package user
+package login_service_v1
 
 import (
 	"context"
-	"github.com/gin-gonic/gin"
-	"go.uber.org/zap"
+	"fmt"
 	"log"
-	"net/http"
+	"time"
+
+	"go.uber.org/zap"
 	common "test.com/project-user/project-common"
+	"test.com/project-user/project-common/errs"
 	"test.com/project-user/project-user/pkg/dao"
 	"test.com/project-user/project-user/pkg/model"
-	"test.com/project-user/project-user/pkg/repo"
-	"time"
 )
 
-type HandlerUser struct {
-	cache repo.Cache
+type LoginService struct {
+	UnimplementedLoginServiceServer
+	cache *dao.RedisCache
 }
 
-func New() *HandlerUser {
-	return &HandlerUser{
+func New() *LoginService {
+	return &LoginService{
 		cache: dao.Rc,
 	}
 }
 
-func (h *HandlerUser) getCaptcha(ctx *gin.Context) {
-	rsp := &common.Result{}
-
+func (ls *LoginService) GetCaptcha(ctx context.Context, req *CaptchaRequest) (*CaptchaResponse, error) {
 	// 1.获取参数
-	mobile := ctx.PostForm("mobile")
+	mobile := req.GetMobile()
 	// 2.参数校验
 	if !common.VerifyMobile(mobile) {
-		ctx.JSON(http.StatusOK, rsp.Fail(model.IllegalMobile, "invalid mobile"))
-		return
+		return nil, errs.GrpcErr(model.IllegalMobile)
 	}
 
 	// 3.生成验证码
 	code := "123456"
-
+	fmt.Println("aaaa")
 	go func() {
 		time.Sleep(2 * time.Second)
 		zap.L().Info("生成验证码成功", zap.String("mobile", mobile), zap.String("code", code))
@@ -45,7 +43,7 @@ func (h *HandlerUser) getCaptcha(ctx *gin.Context) {
 		zap.L().Error("将手机号和验证码存储到redis失败", zap.String("mobile", mobile), zap.String("code", code))
 		c, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 		defer cancel()
-		err := h.cache.Put(c, "REGISTER_"+mobile, code, 5*time.Minute)
+		err := ls.cache.Put(c, "REGISTER_"+mobile, code, 5*time.Minute)
 
 		if err != nil {
 			log.Printf("将手机号和验证码存储到redis失败：REGISTER_%s:%s, err: %v\n", mobile, code, err)
@@ -55,5 +53,7 @@ func (h *HandlerUser) getCaptcha(ctx *gin.Context) {
 		log.Printf("将手机号和验证码存储到redis成功：REGISTER_%s:%s\n", mobile, code)
 	}()
 
-	ctx.JSON(http.StatusOK, rsp.Success(code))
+	return &CaptchaResponse{
+		Code: code,
+	}, nil
 }

@@ -4,6 +4,7 @@ import "regexp"
 
 // VerifyMobile 验证手机号是否合法
 func VerifyMobile(mobile string) bool {
+	return false
 	if mobile == "" {
 		return false
 	}

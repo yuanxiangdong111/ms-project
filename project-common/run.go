@@ -2,16 +2,17 @@ package common
 
 import (
 	"context"
-	"github.com/gin-gonic/gin"
 	"log"
 	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
+
+	"github.com/gin-gonic/gin"
 )
 
-func Run(r *gin.Engine, srvName, addr string) {
+func Run(r *gin.Engine, srvName, addr string, stop func()) {
 	srv := &http.Server{
 		Addr:    addr,
 		Handler: r,
@@ -32,6 +33,9 @@ func Run(r *gin.Engine, srvName, addr string) {
 
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer cancel()
+	if stop != nil {
+		stop()
+	}
 	if err := srv.Shutdown(ctx); err != nil {
 		log.Fatalln("server forced to shutdown: ", err)
 	}

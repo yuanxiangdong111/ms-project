@@ -2,3 +2,7 @@
 {"level":"DEBUG","time":"2026-04-01T15:11:30.389+0800","caller":"user/user.go:43","msg":"将手机号和验证码存储到redis","mobile":"15626902784","code":"123456"}
 {"level":"WARN","time":"2026-04-01T15:11:30.389+0800","caller":"user/user.go:44","msg":"将手机号和验证码存储到redis","mobile":"15626902784","code":"123456"}
 {"level":"ERROR","time":"2026-04-01T15:11:30.389+0800","caller":"user/user.go:45","msg":"将手机号和验证码存储到redis失败","mobile":"15626902784","code":"123456"}
+{"level":"INFO","time":"2026-04-03T02:29:49.818+0800","caller":"user/user.go:44","msg":"生成验证码成功","mobile":"15626902784","code":"123456"}
+{"level":"DEBUG","time":"2026-04-03T02:29:49.819+0800","caller":"user/user.go:45","msg":"将手机号和验证码存储到redis","mobile":"15626902784","code":"123456"}
+{"level":"WARN","time":"2026-04-03T02:29:49.819+0800","caller":"user/user.go:46","msg":"将手机号和验证码存储到redis","mobile":"15626902784","code":"123456"}
+{"level":"ERROR","time":"2026-04-03T02:29:49.819+0800","caller":"user/user.go:47","msg":"将手机号和验证码存储到redis失败","mobile":"15626902784","code":"123456"}
