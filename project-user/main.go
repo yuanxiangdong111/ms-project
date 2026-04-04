@@ -13,6 +13,8 @@ func main() {
 	router.InitRouter(r)
 	// 注册 GRPC
 	gc := router.RegisterGrpc()
+	// grpc 注册到 etcd
+	router.RegisterEtcdServer()
 	stop := func() {
 		gc.Stop()
 	}

@@ -12,9 +12,10 @@ import (
 var C = InitConfig()
 
 type Config struct {
-	Viper *viper.Viper
-	SC    *ServerConfig
-	GC    *GrpcConfig
+	Viper      *viper.Viper
+	SC         *ServerConfig
+	GC         *GrpcConfig
+	EtcdConfig *EtcdConfig
 }
 
 // ServerConfig 是服务器相关的配置结构体，可以根据需要添加字段
@@ -24,8 +25,14 @@ type ServerConfig struct {
 }
 
 type GrpcConfig struct {
-	Addr string
-	Name string
+	Addr    string
+	Name    string
+	Version string
+	Weight  int64
+}
+
+type EtcdConfig struct {
+	Addr []string
 }
 
 func InitConfig() *Config {
@@ -44,6 +51,7 @@ func InitConfig() *Config {
 	cfg.ReadServerConfig()
 	cfg.ReadGrpcConfig()
 	cfg.InitZapLogger()
+	cfg.ReadEtcdConfig()
 	return cfg
 }
 
@@ -73,7 +81,19 @@ func (c *Config) ReadGrpcConfig() {
 	gc := &GrpcConfig{}
 	gc.Addr = c.Viper.GetString("grpc.addr")
 	gc.Name = c.Viper.GetString("grpc.name")
+	gc.Version = c.Viper.GetString("grpc.version")
+	gc.Weight = c.Viper.GetInt64("grpc.weight")
 	c.GC = gc
+}
+
+func (c *Config) ReadEtcdConfig() {
+	ec := &EtcdConfig{}
+	var addr []string
+	if err := c.Viper.UnmarshalKey("etcd.addr", &addr); err != nil {
+		log.Fatalln(err)
+	}
+	ec.Addr = addr
+	c.EtcdConfig = ec
 }
 
 func (c *Config) ReadRedisConfig() *redis.Options {

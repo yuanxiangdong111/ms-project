@@ -12,6 +12,5 @@ func main() {
 	r := gin.Default()
 	// 注册路由
 	router.InitRouter(r)
-
 	srv.Run(r, config.C.SC.Name, config.C.SC.Addr, nil)
 }
